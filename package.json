@@ -1,0 +1,15 @@
+{
+  "name": "naver-news-perspective",
+  "version": "1.0.0",
+  "description": "주제별 네이버 뉴스 기사 성향 비교 웹 서비스",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}
