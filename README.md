@@ -33,6 +33,27 @@ npm run dev
 2. 비로그인 오픈 API 서비스 환경에 **WEB 설정**(`http://localhost:3000`)을 추가합니다.
 3. 웹 화면의 **API 설정** 버튼에서 `Client ID` / `Client Secret`을 저장하거나, `.env.example`을 `.env`로 복사해 값을 입력합니다.
 
+## Vercel 배포 방법
+
+이 프로젝트는 Vercel Serverless Functions(`api/index.js`)와 정적 파일(`public/`) 구조로 바로 배포할 수 있도록 설정되어 있습니다(`vercel.json` 포함).
+
+### 방법 1: GitHub 연동 배포 (추천)
+1. 이 폴더를 GitHub 저장소에 푸시합니다.
+2. [Vercel](https://vercel.com/new)에서 해당 저장소를 **Import**합니다. (Framework Preset: **Other** 그대로 두고 **Deploy**)
+3. 배포 후 **Project Settings → Environment Variables**에 아래 값을 추가하고 재배포(Redeploy)합니다.
+   - `NAVER_CLIENT_ID`: 네이버 개발자센터 Client ID
+   - `NAVER_CLIENT_SECRET`: 네이버 개발자센터 Client Secret
+
+### 방법 2: CLI로 바로 배포
+```bash
+npx vercel
+npx vercel --prod
+```
+
+> **Vercel 배포 시 참고 사항**
+> - **환경 변수 권장**: Vercel 같은 클라우드 공용 IP는 네이버 기본 검색(크롤링)에서 일시 제한(HTTP 403)을 자주 받을 수 있습니다. 배포 사이트에서는 **무료 네이버 Open API 키**를 Vercel Environment Variables에 등록해 사용하는 것을 강력 권장합니다.
+> - **언론사 분류 저장 방식**: Vercel은 서버 파일 시스템이 읽기 전용이므로, 배포 환경에서 사용자가 바꾼 언론사 분류는 각 사용자의 브라우저(`localStorage`)에 저장됩니다.
+
 ## 참고
 
 - 기본 언론사 분류(`data/defaultOutlets.json`)는 학습·비교를 위한 참고용 초기 설정입니다.

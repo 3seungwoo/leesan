@@ -1,0 +1,38 @@
+[
+  { "oid": "028", "name": "한겨레", "leaning": "progressive", "flagship": true },
+  { "oid": "032", "name": "경향신문", "leaning": "progressive", "flagship": true },
+  { "oid": "047", "name": "오마이뉴스", "leaning": "progressive", "flagship": false },
+  { "oid": "002", "name": "프레시안", "leaning": "progressive", "flagship": false },
+  { "oid": "006", "name": "미디어오늘", "leaning": "progressive", "flagship": false },
+
+  { "oid": "001", "name": "연합뉴스", "leaning": "moderate", "flagship": true },
+  { "oid": "214", "name": "MBC", "leaning": "moderate", "flagship": true },
+  { "oid": "003", "name": "뉴시스", "leaning": "moderate", "flagship": false },
+  { "oid": "421", "name": "뉴스1", "leaning": "moderate", "flagship": false },
+  { "oid": "469", "name": "한국일보", "leaning": "moderate", "flagship": false },
+  { "oid": "056", "name": "KBS", "leaning": "moderate", "flagship": false },
+  { "oid": "055", "name": "SBS", "leaning": "moderate", "flagship": false },
+  { "oid": "437", "name": "JTBC", "leaning": "moderate", "flagship": false },
+  { "oid": "052", "name": "YTN", "leaning": "moderate", "flagship": false },
+  { "oid": "422", "name": "연합뉴스TV", "leaning": "moderate", "flagship": false },
+
+  { "oid": "023", "name": "조선일보", "leaning": "conservative", "flagship": true },
+  { "oid": "025", "name": "중앙일보", "leaning": "conservative", "flagship": true },
+  { "oid": "020", "name": "동아일보", "leaning": "conservative", "flagship": false },
+  { "oid": "021", "name": "문화일보", "leaning": "conservative", "flagship": false },
+  { "oid": "005", "name": "국민일보", "leaning": "conservative", "flagship": false },
+  { "oid": "022", "name": "세계일보", "leaning": "conservative", "flagship": false },
+  { "oid": "448", "name": "TV조선", "leaning": "conservative", "flagship": false },
+  { "oid": "449", "name": "채널A", "leaning": "conservative", "flagship": false },
+  { "oid": "057", "name": "MBN", "leaning": "conservative", "flagship": false },
+
+  { "oid": "015", "name": "한국경제", "leaning": "economy", "flagship": true },
+  { "oid": "009", "name": "매일경제", "leaning": "economy", "flagship": true },
+  { "oid": "011", "name": "서울경제", "leaning": "economy", "flagship": false },
+  { "oid": "008", "name": "머니투데이", "leaning": "economy", "flagship": false },
+  { "oid": "018", "name": "이데일리", "leaning": "economy", "flagship": false },
+  { "oid": "014", "name": "파이낸셜뉴스", "leaning": "economy", "flagship": false },
+  { "oid": "016", "name": "헤럴드경제", "leaning": "economy", "flagship": false },
+  { "oid": "030", "name": "전자신문", "leaning": "economy", "flagship": false },
+  { "oid": "092", "name": "지디넷코리아", "leaning": "economy", "flagship": false }
+]

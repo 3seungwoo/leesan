@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시선 — 네이버 뉴스 성향별 비교</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brandResetBtn" title="처음 화면으로">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="m-prog"></span>
+          <span class="m-mod"></span>
+          <span class="m-cons"></span>
+          <span class="m-econ"></span>
+        </span>
+        <span class="brand-text">
+          <strong>시선</strong>
+          <span class="brand-sub">네이버 뉴스 성향별 비교</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <span class="mode-badge" id="modeBadge" title="현재 기사 수집 모드">
+          <span class="mode-dot"></span>
+          <span id="modeBadgeText">기본 검색 모드</span>
+        </span>
+        <button type="button" class="btn btn-ghost" id="openOutletsBtn">
+          언론사 분류 관리
+        </button>
+        <button type="button" class="btn btn-ghost" id="openApiBtn">
+          API 설정
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="search-section" id="searchSection">
+      <div class="hero-copy" id="heroCopy">
+        <h1>하나의 주제, 다양한 시선으로 읽기</h1>
+        <p>
+          주제를 검색하면 <strong>네이버 뉴스</strong>에 제공되는 기사만 모아
+          진보 · 중도·통신 · 보수 · 경제·전문 언론사별로 나란히 비교합니다.
+        </p>
+      </div>
+
+      <form class="search-form" id="searchForm" autocomplete="off">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="궁금한 이슈나 주제를 입력하세요 (예: 인공지능, 연금개혁, 부동산)"
+            aria-label="검색 주제 입력"
+          />
+          <button type="button" class="clear-btn hidden" id="clearInputBtn" aria-label="입력 지우기">&times;</button>
+        </div>
+
+        <div class="sort-toggle" role="group" aria-label="정렬 기준">
+          <button type="button" class="sort-btn active" data-sort="relevance">관련도순</button>
+          <button type="button" class="sort-btn" data-sort="latest">최신순</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary search-submit" id="searchSubmitBtn">
+          비교 검색
+        </button>
+      </form>
+
+      <div class="topic-chips" id="topicChips">
+        <span class="chips-label">추천 주제</span>
+        <button type="button" class="chip" data-topic="인공지능">인공지능</button>
+        <button type="button" class="chip" data-topic="연금개혁">연금개혁</button>
+        <button type="button" class="chip" data-topic="부동산">부동산</button>
+        <button type="button" class="chip" data-topic="기후위기">기후위기</button>
+        <button type="button" class="chip" data-topic="금리">금리</button>
+      </div>
+    </section>
+
+    <div class="notice-banner hidden" id="noticeBanner" role="status">
+      <div class="notice-body">
+        <span class="notice-icon">!</span>
+        <span id="noticeText"></span>
+      </div>
+      <div class="notice-actions">
+        <button type="button" class="btn btn-sm btn-ghost" id="noticeApiBtn">API 설정 열기</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="noticeRetryBtn">다시 시도</button>
+      </div>
+    </div>
+
+    <section class="stats-panel hidden" id="statsPanel" aria-label="성향별 기사 분포">
+      <div class="stats-top">
+        <div class="stats-title-group">
+          <h2 id="resultsHeading">검색 결과</h2>
+          <span class="naver-only-tag">네이버 뉴스 기사만 표시</span>
+        </div>
+        <div class="stats-meta">
+          <span id="totalCountText">총 0건</span>
+          <button type="button" class="btn btn-sm btn-ghost hidden" id="resetFilterBtn">전체 보기</button>
+        </div>
+      </div>
+
+      <div class="ratio-bar" id="ratioBar" role="img" aria-label="성향별 기사 비율 막대 그래프"></div>
+
+      <div class="stat-cards" id="statCards"></div>
+
+      <div class="outlet-breakdown" id="outletBreakdown"></div>
+    </section>
+
+    <section class="loading-state hidden" id="loadingState">
+      <div class="spinner"></div>
+      <p id="loadingText">네이버 뉴스에서 성향별 기사를 모으고 있습니다...</p>
+    </section>
+
+    <section class="empty-hero" id="welcomeGuide">
+      <div class="guide-grid">
+        <div class="guide-card">
+          <span class="guide-num">01</span>
+          <h3>네이버 뉴스 기사 한정</h3>
+          <p>외부 링크를 제외하고 <code>n.news.naver.com</code>에서 바로 읽을 수 있는 기사만 수집합니다.</p>
+        </div>
+        <div class="guide-card">
+          <span class="guide-num">02</span>
+          <h3>4개 성향 나란히 비교</h3>
+          <p>진보 · 중도·통신 · 보수 · 경제·전문 칼럼으로 같은 이슈를 다루는 시각 차이를 한눈에 봅니다.</p>
+        </div>
+        <div class="guide-card">
+          <span class="guide-num">03</span>
+          <h3>직접 편집 가능한 분류</h3>
+          <p>기본 분류는 참고용이며, 상단의 <strong>언론사 분류 관리</strong>에서 언제든 기준을 수정·추가할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-grid hidden" id="resultsGrid" aria-label="성향별 기사 목록"></section>
+
+    <section class="unclassified-section hidden" id="unclassifiedSection">
+      <div class="section-header-row">
+        <div>
+          <h3>기타 · 미분류 언론사 <span class="count-pill" id="unclassifiedCount">0</span></h3>
+          <p class="section-sub">각 카드의 드롭다운에서 성향을 지정하면 위 비교 표와 비율 그래프에 즉시 반영됩니다.</p>
+        </div>
+      </div>
+      <div class="unclassified-grid" id="unclassifiedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        ※ 기본 언론사 성향 분류는 학습·비교를 위한 참고용 초기 설정이며, 절대적 기준이 아닙니다.
+        사용자가 <strong>언론사 분류 관리</strong>에서 직접 수정할 수 있습니다.
+      </p>
+      <p>모든 기사 링크는 네이버 뉴스 원문 페이지로 연결됩니다.</p>
+    </div>
+  </footer>
+
+  <!-- 언론사 분류 관리 모달 -->
+  <div class="modal-backdrop hidden" id="outletsModal" role="dialog" aria-modal="true" aria-labelledby="outletsModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="outletsModalTitle">언론사 분류 관리</h2>
+          <p class="modal-desc">언론사 성향 분류를 바꾸거나 새 네이버 언론사를 추가할 수 있습니다. 변경 사항은 로컬에 저장됩니다.</p>
+        </div>
+        <button type="button" class="icon-close" data-close="outletsModal" aria-label="닫기">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="add-outlet-form" id="addOutletForm">
+          <input type="text" id="newOutletOid" placeholder="언론사 코드 (예: 028)" maxlength="3" required />
+          <input type="text" id="newOutletName" placeholder="언론사명 (예: 한겨레)" required />
+          <select id="newOutletLeaning">
+            <option value="progressive">진보</option>
+            <option value="moderate">중도·통신</option>
+            <option value="conservative">보수</option>
+            <option value="economy">경제·전문</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">추가 / 수정</button>
+        </form>
+        <p class="helper-note">
+          언론사 코드(OID)는 네이버 뉴스 기사 URL <code>n.news.naver.com/mnews/article/<strong>028</strong>/...</code>의 가운데 3자리 숫자입니다.
+        </p>
+
+        <div class="outlet-toolbar">
+          <input type="text" id="outletSearchInput" placeholder="언론사명 또는 코드 검색..." />
+          <div class="filter-pills" id="outletFilterPills">
+            <button type="button" class="pill active" data-filter="all">전체</button>
+            <button type="button" class="pill" data-filter="progressive">진보</button>
+            <button type="button" class="pill" data-filter="moderate">중도·통신</button>
+            <button type="button" class="pill" data-filter="conservative">보수</button>
+            <button type="button" class="pill" data-filter="economy">경제·전문</button>
+          </div>
+        </div>
+
+        <div class="outlet-list-wrap">
+          <table class="outlet-table">
+            <thead>
+              <tr>
+                <th>코드</th>
+                <th>언론사</th>
+                <th>성향 분류</th>
+                <th title="API 키 없이 기본 검색 시 우선 조회 여부">우선 조회</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="outletTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost danger-text" id="resetOutletsBtn">기본값으로 복원</button>
+        <button type="button" class="btn btn-primary" data-close="outletsModal">완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 네이버 Open API 설정 모달 -->
+  <div class="modal-backdrop hidden" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="apiModalTitle">네이버 Open API 설정 (선택 사항)</h2>
+          <p class="modal-desc">API 키가 없어도 바로 검색할 수 있으며, 키를 등록하면 최대 200건의 네이버 뉴스를 더 빠르고 안정적으로 가져옵니다.</p>
+        </div>
+        <button type="button" class="icon-close" data-close="apiModal" aria-label="닫기">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="api-status-box" id="apiStatusBox"></div>
+
+        <form id="apiSettingsForm" class="stack-form">
+          <label class="field">
+            <span>Naver Client ID</span>
+            <input type="text" id="apiClientId" placeholder="예: AbCdEf123456..." autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Naver Client Secret</span>
+            <input type="password" id="apiClientSecret" placeholder="Client Secret 입력" autocomplete="off" />
+          </label>
+
+          <div class="api-help">
+            <strong>발급 방법 (무료 · 약 2분 소요)</strong>
+            <ol>
+              <li><a href="https://developers.naver.com/apps/#/register" target="_blank" rel="noopener noreferrer">네이버 개발자센터 애플리케이션 등록</a>에 접속합니다.</li>
+              <li>사용 API에서 <strong>검색</strong>을 선택하고 비로그인 오픈 API 서비스 환경에 <strong>WEB 설정</strong>(<code>http://localhost:3000</code>)을 추가합니다.</li>
+              <li>발급된 Client ID와 Client Secret을 위 칸에 입력해 저장합니다.</li>
+            </ol>
+          </div>
+          <p class="error-inline hidden" id="apiFormError"></p>
+
+          <div class="modal-footer flush">
+            <button type="button" class="btn btn-ghost" id="clearApiBtn">키 삭제 (기본 모드로 전환)</button>
+            <button type="submit" class="btn btn-primary">저장하기</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
